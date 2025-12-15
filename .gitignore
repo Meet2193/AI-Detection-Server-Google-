@@ -37,3 +37,6 @@ model/
 # --- Python Cache ---
 __pycache__/
 *.pyc
+
+# --- Log Files ---
+*.log

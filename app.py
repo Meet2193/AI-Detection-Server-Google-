@@ -9,26 +9,29 @@ from routes.history_routes import history_bp
 import os, json
 from datetime import datetime
 
-# --- 💡 SAFETY TOGGLE ---
-# Set to False to use the original ResNet18 model (V1)
-USE_V2_MODEL = True
-# -------------------------
+# --- Model Paths ---
+V1_MODEL_PATH = "model/ai_detector_model.pth"
+V2_MODEL_PATH = "model/model_v2.pth"
+V2_XGB_PATH = "model/ensemble_xgboost_v2.pkl"
+V2_META_PATH = "model/ensemble_meta_v2.pkl"
+# --------------------
 
 # 1️⃣ Create app instance FIRST
 app = Flask(__name__)
 CORS(app)
 
-# 2️⃣ Initialize model based on the safety toggle
-if USE_V2_MODEL:
-    print("🚀 Initializing V2 Model (EfficientNet + Ensemble)...")
+# 2️⃣ Initialize model with safe fallback
+# Use V2 model if it exists, otherwise fall back to V1.
+if os.path.exists(V2_MODEL_PATH):
+    print("🚀 V2 model found. Initializing V2 Model (EfficientNet + Ensemble)...")
     detector = AIDetectorV2(
-        "model/model_v2.pth",
-        "model/ensemble_xgboost_v2.pkl",
-        "model/ensemble_meta_v2.pkl"
+        V2_MODEL_PATH,
+        V2_XGB_PATH,
+        V2_META_PATH
     )
 else:
-    print("Legacy V1 Model (ResNet18) is in use.")
-    detector = AIDetector("model/ai_detector_model.pth")
+    print("⚠️ V2 model not found. Falling back to legacy V1 Model (ResNet18).")
+    detector = AIDetector(V1_MODEL_PATH)
 
 detector.enable_ensemble(True) # Enable ensemble for whichever version is loaded
 
