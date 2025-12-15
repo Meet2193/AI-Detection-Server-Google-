@@ -2,19 +2,35 @@
 from flask import Flask, request, jsonify , send_from_directory
 from flask_cors import CORS
 from utils.image_utils import AIDetector
+from utils.image_utils_v2 import AIDetectorV2
 from database.db import get_connection
 from routes.dataset_routes import dataset_bp
 from routes.history_routes import history_bp
 import os, json
 from datetime import datetime
 
+# --- 💡 SAFETY TOGGLE ---
+# Set to False to use the original ResNet18 model (V1)
+USE_V2_MODEL = True
+# -------------------------
+
 # 1️⃣ Create app instance FIRST
 app = Flask(__name__)
 CORS(app)
 
-# 2️⃣ Initialize model
-detector = AIDetector("model/ai_detector_model.pth")
-detector.enable_ensemble(True) # Safe toggle to enable/disable ensemble
+# 2️⃣ Initialize model based on the safety toggle
+if USE_V2_MODEL:
+    print("🚀 Initializing V2 Model (EfficientNet + Ensemble)...")
+    detector = AIDetectorV2(
+        "model/model_v2.pth",
+        "model/ensemble_xgboost_v2.pkl",
+        "model/ensemble_meta_v2.pkl"
+    )
+else:
+    print("Legacy V1 Model (ResNet18) is in use.")
+    detector = AIDetector("model/ai_detector_model.pth")
+
+detector.enable_ensemble(True) # Enable ensemble for whichever version is loaded
 
 # 3️⃣ Create uploads folder
 os.makedirs("uploads", exist_ok=True)
