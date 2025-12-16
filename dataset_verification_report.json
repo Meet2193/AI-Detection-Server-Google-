@@ -1,0 +1,30 @@
+{
+  "timestamp": "2025-12-16T07:06:20.069073",
+  "statistics": {
+    "train": {
+      "total": 2000,
+      "classes": {
+        "ai_generated": 1000,
+        "Real": 1000
+      }
+    },
+    "val": {
+      "total": 2000,
+      "classes": {
+        "ai_generated": 1000,
+        "real": 1000
+      }
+    },
+    "test": {
+      "total": 2000,
+      "classes": {
+        "ai_generated": 1000,
+        "Real": 1000
+      }
+    }
+  },
+  "corrupted_files": 0,
+  "duplicates": 2000,
+  "total_images": 6000,
+  "unique_images": 2000
+}

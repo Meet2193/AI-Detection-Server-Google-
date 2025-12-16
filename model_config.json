@@ -1,0 +1,23 @@
+{
+  "active_model": "v2",
+  "models": {
+    "v1": {
+      "path": "model/ai_detector_model.pth",
+      "ensemble_enabled": false,
+      "description": "Original model (baseline, 45-50% accuracy)",
+      "normalization": "none",
+      "trained_date": "unknown"
+    },
+    "v2": {
+      "path": "model/ai_detector_model_v2.pth",
+      "ensemble_enabled": false,
+      "description": "Improved model with augmentation and proper normalization (target 70-75%)",
+      "normalization": "imagenet",
+      "trained_date": "2025-12-16 07:37:20",
+      "best_f1": 0.9010989010989011,
+      "best_accuracy": 0.9425
+    }
+  },
+  "fallback_model": "v1",
+  "version": "1.0"
+}

@@ -1,0 +1,114 @@
+{
+  "model_name": "v2",
+  "model_info": {
+    "path": "model/ai_detector_model_v2.pth",
+    "ensemble_enabled": false,
+    "description": "Improved model with augmentation and proper normalization (target 70-75%)",
+    "normalization": "imagenet",
+    "trained_date": "2025-12-16 07:37:20",
+    "best_f1": 0.9010989010989011,
+    "best_accuracy": 0.9425
+  },
+  "ensemble_enabled": false,
+  "dataset": {
+    "path": "dataset/train",
+    "total_images": 200,
+    "test_split_used": true
+  },
+  "metrics": {
+    "accuracy": 0.945,
+    "precision": 0.9494949494949495,
+    "recall": 0.94,
+    "f1_score": 0.9447236180904522
+  },
+  "confusion_matrix": [
+    [
+      95,
+      5
+    ],
+    [
+      6,
+      94
+    ]
+  ],
+  "per_class_metrics": {
+    "Real": {
+      "precision": 0.9405940594059405,
+      "recall": 0.95,
+      "f1_score": 0.945273631840796,
+      "support": 100
+    },
+    "ai_generated": {
+      "precision": 0.9494949494949495,
+      "recall": 0.94,
+      "f1_score": 0.9447236180904522,
+      "support": 100
+    }
+  },
+  "misclassified": {
+    "count": 11,
+    "percentage": 5.5,
+    "top_10_confident_mistakes": [
+      {
+        "filename": "2BZ5ZMCLNX.jpg",
+        "true_label": "ai_generated",
+        "predicted_label": "Real",
+        "confidence": 0.8806010484695435
+      },
+      {
+        "filename": "1SDE9WANE2.jpg",
+        "true_label": "ai_generated",
+        "predicted_label": "Real",
+        "confidence": 0.750718891620636
+      },
+      {
+        "filename": "1X9YSE04F6.jpg",
+        "true_label": "ai_generated",
+        "predicted_label": "Real",
+        "confidence": 0.7027855515480042
+      },
+      {
+        "filename": "02945.jpg",
+        "true_label": "Real",
+        "predicted_label": "ai_generated",
+        "confidence": 0.7016578912734985
+      },
+      {
+        "filename": "03557.jpg",
+        "true_label": "Real",
+        "predicted_label": "ai_generated",
+        "confidence": 0.6251750588417053
+      },
+      {
+        "filename": "02849.jpg",
+        "true_label": "Real",
+        "predicted_label": "ai_generated",
+        "confidence": 0.6028103828430176
+      },
+      {
+        "filename": "1SOT3HERXU.jpg",
+        "true_label": "ai_generated",
+        "predicted_label": "Real",
+        "confidence": 0.5851542949676514
+      },
+      {
+        "filename": "1JGF0GANMJ.jpg",
+        "true_label": "ai_generated",
+        "predicted_label": "Real",
+        "confidence": 0.5650800466537476
+      },
+      {
+        "filename": "03178.jpg",
+        "true_label": "Real",
+        "predicted_label": "ai_generated",
+        "confidence": 0.5496535301208496
+      },
+      {
+        "filename": "2CFM7X9TDE.jpg",
+        "true_label": "ai_generated",
+        "predicted_label": "Real",
+        "confidence": 0.5328077077865601
+      }
+    ]
+  }
+}
